@@ -1,0 +1,61 @@
+# config.yaml - RAG 系统配置
+
+# ═════════════════════════════════════════
+# 🤖 LLM 配置
+# ═════════════════════════════════════════
+llm:
+  provider: "ollama"          # ollama / openai / anthropic
+  model: "llama3.1:8b"
+  base_url: "http://localhost:11434/v1"
+  temperature: 0.1              # 创造性（0=精确，1=创造性）
+  max_tokens: 2048
+
+# ═════════════════════════════════════════
+# 🔢 Embedding 配置
+# ═════════════════════════════════════════
+embedding:
+  provider: "ollama"
+  model: "nomic-embed-text"
+  base_url: "http://localhost:11434/api"
+
+# ═════════════════════════════════════════
+# ✂️ 文本分块配置
+# ═════════════════════════════════════════
+text_splitter:
+  chunk_size: 512           # 每个块的最大字符数
+  chunk_overlap: 50         # 块之间的重叠字符数
+  separator: "\n\n"        # 分割符（优先按段落分割）
+
+# ═════════════════════════════════════════
+# 🔍 检索配置
+# ═════════════════════════════════════════
+retriever:
+  search_type: "mmr"       # similarity / mmr（最大边际相关性）
+  k: 5                      # 检索返回的文档数
+  fetch_k: 20               # MMR 候选集大小
+  lambda_mult: 0.5          # MMR 多样性参数
+
+# ═════════════════════════════════════════
+# 🔄 重排序配置
+# ═════════════════════════════════════════
+reranking:
+  enabled: true
+  model: "BAAI/bge-reranker-base"  # 重排序模型
+  top_n: 3                            # 重排序后保留的文档数
+
+# ═════════════════════════════════════════
+# 📊 向量数据库配置
+# ═════════════════════════════════════════
+vectorstore:
+  provider: "chroma"        # chroma / pinecone / pgvector
+  persist_directory: "./vectorstore"
+  collection_name: "personal_knowledge_base"
+
+# ═════════════════════════════════════════
+# 📁 文件路径配置
+# ═════════════════════════════════════════
+paths:
+  data_dir: "./data"
+  pdf_dir: "./data/pdfs"
+  md_dir: "./data/markdown"
+  web_dir: "./data/web"

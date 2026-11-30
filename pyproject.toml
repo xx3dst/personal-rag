@@ -1,0 +1,16 @@
+[project]
+name = "personal-rag"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "3dst", email = "xx3dst@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+personal-rag = "personal_rag:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
